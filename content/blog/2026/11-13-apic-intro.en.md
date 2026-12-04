@@ -15,6 +15,8 @@ extra:
 - **Picking, paging, formatting**: `--pick` takes fields from any level and renames them, `--all-pages` walks and merges the pages, `-o table` / `yaml` makes the result readable.
 - **For people and AI agents**: stdout carries only the response body, exit codes have fixed meanings, and `apic skill` writes a `SKILL.md` for agents. Secrets are masked in `-v`, `--dry-run` and error messages.
 
+![apic-intro](/img/blog/apic-intro-poster.png)
+
 <!-- more -->
 
 apic is MIT licensed, a single Go binary for Linux, macOS and Windows. Installing and trying it takes four or five commands, in the next two sections.

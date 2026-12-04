@@ -15,6 +15,8 @@ extra:
 - **取值、分页、换格式**：`--pick` 跨层取字段、改列名，`--all-pages` 翻页合并，`-o table` / `yaml` 直接看。
 - **人和 AI agent 共用**：stdout 只有响应体，退出码有固定含义，`apic skill` 生成给 agent 的 `SKILL.md`；密钥在 `-v`、`--dry-run` 和报错里一律打码。
 
+![apic-intro](/img/blog/apic-intro-poster.png)
+
 <!-- more -->
 
 apic 是 MIT 开源的，单个 Go 二进制，Linux / macOS / Windows 都能用。安装和上手见下面两节，四五条命令。
