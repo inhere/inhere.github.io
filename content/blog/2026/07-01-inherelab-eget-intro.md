@@ -10,6 +10,8 @@ AI 时代来了之后，各种应用、命令行工具的发布节奏明显变�
 
 问题是：中央仓库经常慢半拍。快速尝试一个新工具，想试一个刚修好的 bug，或者跟进刚发的新功能，可能要等包维护者更新 formula、bucket、manifest。`eget` 解决的是这段空窗期：直接从 release、下载站或内部规则里拿到二进制。
 
+> 这篇写于 2026-07，对应 v1.8.x。此后新增的能力（Web 控制台、外部包管理器一起更新、monorepo 标签规则等）见 [eget 新用法](/blog/2026/eget-1-17-new-usage/)，文中的 `eget cache serve` 也已并入 `eget web`。
+
 ![eget 工具下载器海报](/img/blog/eget-poster.png)
 
 <!-- more -->
