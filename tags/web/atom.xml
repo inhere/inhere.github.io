@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="https://inhere.github.io/feed_style.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
+    <tabi:metadata xmlns:tabi="https://github.com/welpo/tabi">
+        <tabi:base_url>https://inhere.github.io</tabi:base_url>
+        <tabi:separator>
+            •
+        </tabi:separator>
+        <tabi:about_feeds>
+            这是Web Feed，又称为Atom Feed，把现在的网址复制到新闻阅读器即可订阅本站文章。造访「About Feeds」来了解更多资讯。
+        </tabi:about_feeds>
+        <tabi:visit_the_site>
+            造访网站
+        </tabi:visit_the_site>
+        <tabi:recent_posts>
+            近期文章
+        </tabi:recent_posts>
+        <tabi:last_updated_on>
+            更新于 $DATE
+        </tabi:last_updated_on>
+        <tabi:default_theme></tabi:default_theme>
+        <tabi:post_listing_date>date</tabi:post_listing_date>
+        <tabi:current_section>web</tabi:current_section>
+    </tabi:metadata><link rel="extra-stylesheet" href="https://inhere.github.io/skins/blue.css?h=a4dc1e94d3f5759784d2" /><title>Inhere&apos;s Site - web</title>
+        <subtitle>Inhere&#39;s site, blogs and project docs</subtitle>
+    <link href="https://inhere.github.io/tags/web/atom.xml" rel="self" type="application/atom+xml"/>
+    <link href="https://inhere.github.io/tags/web/" rel="alternate" type="text/html"/>
+    <generator uri="https://www.getzola.org/">Zola</generator><updated>2026-12-10T21:00:00+00:00</updated><id>https://inhere.github.io/tags/web/atom.xml</id><entry xml:lang="zh-Hans">
+        <title>eget 1.17 新用法：控制台、monorepo 和系统包管理器之外的工具</title>
+        <published>2026-12-10T21:00:00+00:00</published>
+        <updated>2026-12-10T21:00:00+00:00</updated>
+        <author>
+            <name>Inhere</name>
+        </author>
+        <link rel="alternate" href="https://inhere.github.io/blog/2026/eget-1-17-new-usage/" type="text/html"/>
+        <id>https://inhere.github.io/blog/2026/eget-1-17-new-usage/</id>
+        <summary type="html">eget 是 release asset 的下载与安装器：直接读取 GitHub、GitLab、Gitea/Forgejo、SourceForge、任意下载 URL 或本地文件里已经发布的二进制和安装包，挑一个匹配当前系统和架构的资产，下载、校验，再解压归档或运行安装器：命令行工具装进目标目录，Windows 安装器按需运行，macOS .app 放进应用目录，全程不经过中心仓库。
+自 v1.8.x 起的半年里增强扩展了一些能力，都围绕同一个问题：工具发布得越来越快，安装和更新这一步该怎么跟上。
+
+Web 控制台：eget web 起一个本地 HTTP 服务，在浏览器里看包、检查过期、安装、更新、卸载，管缓存和 SDK，同时对外提供缓存镜像协议。
+外部包管理器一起算：npm、pnpm、uv、pipx、cargo、bun、scoop 装的包能参与 list 和 update，不用来回切工具。
+monorepo 标签规则：--tag "PRE:tool-v" 按前缀、后缀或正则挑 release 标签，tag_policy = "pattern" 让 update 每次重新解析最新匹配。
+受限网络可用：代理排除规则、回环与私网自动直连、复用本机 gh/git 登录或显式关掉、局域网镜像。
+
+…</summary>
+        </entry>
+</feed>
