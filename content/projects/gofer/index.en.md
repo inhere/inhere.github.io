@@ -47,6 +47,10 @@ Adding a project, running your first job and joining a second machine as a worke
 - **Access and security**: token-based callers with permission ceilings, per-project admission rules, and secrets masked in logs and config views.
 - **Entry points**: the CLI, HTTP API, MCP server, session hooks and web console all work on the same jobs.
 
+How it fits together: every entry point talks to one server, jobs start agents on the server host or on a worker, and changes land on each job's own worktree branch.
+
+![gofer architecture: entry points, server, runners, workers and agents](/img/blog/gofer-architecture.en.svg)
+
 ## Every change waits for your review
 
 A job can run in its own git worktree and branch, and stops at "Needs review" with the agent's report, commits, diff, acceptance criteria and self-checks on one panel. Accept it and it merges back into the base branch; reject it with a reason and the agent picks up your notes and tries again.
@@ -54,6 +58,10 @@ A job can run in its own git worktree and branch, and stops at "Needs review" wi
 ![The review panel: report, acceptance criteria and "Accept and merge"](/img/projects/gofer/review.png)
 
 ![The Diff tab: scope check and the full diff](/img/projects/gofer/diff.png)
+
+The states a job passes through; "Needs review" is the step where you accept or reject it:
+
+[![gofer job lifecycle](/img/blog/gofer-job-lifecycle.en.svg)](/img/blog/gofer-job-lifecycle.en.svg)
 
 ## One server, many workers
 

@@ -47,6 +47,10 @@ gofer serve                    # 控制台 http://<server>:8765/
 - **访问与安全**：基于 token 的调用方和权限上限，按项目设准入规则，日志和配置页里的密钥自动打码。
 - **多种入口**：CLI、HTTP API、MCP server、会话 hook 和 Web 控制台操作的是同一批任务。
 
+整体结构：入口都连到同一个 server，任务在本机或 worker 上启动 agent，改动落在各自的 worktree 分支里。
+
+![gofer 架构：入口、server、runner、worker 与 agent](/img/blog/gofer-architecture.svg)
+
 ## 每个改动先过你这一关
 
 job 可以跑在独立的 git worktree 和分支里，结束后停在「待验收」：agent 的汇报、提交、diff、验收标准和自检结果放在同一个面板。通过就合并回基线；拒绝时写明原因，agent 带着意见接着改。
@@ -54,6 +58,10 @@ job 可以跑在独立的 git worktree 和分支里，结束后停在「待验�
 ![验收面板：汇报、验收标准与「通过并合并」](/img/projects/gofer/review.png)
 
 ![Diff 页签：范围检查与完整 diff](/img/projects/gofer/diff.png)
+
+一个任务从提交到结束的状态流转，「待验收」就是你决定通过还是打回的那一步：
+
+[![gofer 任务状态流转](/img/blog/gofer-job-lifecycle.svg)](/img/blog/gofer-job-lifecycle.svg)
 
 ## 一台 server，多台 worker
 

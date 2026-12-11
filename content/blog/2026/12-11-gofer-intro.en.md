@@ -66,6 +66,10 @@ Open `http://<server>:8765/` and paste the token. The home page, Today, lists ev
 - **Access and security**: token-based callers with permission ceilings, per-project admission rules, and secrets masked in logs and config views.
 - **Entry points**: the CLI, HTTP API, MCP server, session hooks and web console all work on the same jobs.
 
+How it fits together: every entry point talks to one server, jobs start agents on the server host or on a worker, and changes land on each job's own worktree branch.
+
+![gofer architecture: entry points, server, runners, workers and agents](/img/blog/gofer-architecture.en.svg)
+
 ## Hand work to an agent, review it like a pull request
 
 The usual way is to give the work to an agent and ask it to stop for review when it is done:
@@ -77,6 +81,10 @@ gofer job run -p <project> -a claude --title "Fix the flaky test" \
 
 - `--worktree`: the job changes code in its own git worktree and branch. Your main checkout stays untouched, and several agents can work on the same repository at once.
 - `--review`: when the agent finishes, the job stops at "Needs review" instead of counting as done.
+
+The states a job passes through; "Needs review" is the step where you accept or reject it:
+
+[![gofer job lifecycle](/img/blog/gofer-job-lifecycle.en.svg)](/img/blog/gofer-job-lifecycle.en.svg)
 
 The report, commits, diff, verify output and token usage are on one panel:
 

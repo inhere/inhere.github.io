@@ -66,6 +66,10 @@ gofer job logs <id>
 - **访问与安全**：基于 token 的调用方和权限上限，按项目设准入规则，日志和配置页里的密钥自动打码。
 - **多种入口**：CLI、HTTP API、MCP server、会话 hook 和 Web 控制台操作的是同一批任务。
 
+整体结构：入口都连到同一个 server，任务在本机或 worker 上启动 agent，改动落在各自的 worktree 分支里。
+
+![gofer 架构：入口、server、runner、worker 与 agent](/img/blog/gofer-architecture.svg)
+
 ## 派给 agent，再像审 PR 一样收回来
 
 常用的方式是把活派给 agent，并要求它做完停下来等验收：
@@ -77,6 +81,10 @@ gofer job run -p <project> -a claude --title "修掉 flaky 测试" \
 
 - `--worktree`：任务在独立的 git worktree 和分支里改代码，主 checkout 不动，几个 agent 同时改同一个仓库也不会互相踩。
 - `--review`：agent 正常结束后，任务停在「待验收」，不直接算完成。
+
+一个任务从提交到结束的状态流转，「待验收」就是你决定通过还是打回的那一步：
+
+[![gofer 任务状态流转](/img/blog/gofer-job-lifecycle.svg)](/img/blog/gofer-job-lifecycle.svg)
 
 验收时，汇报、提交、diff、验证输出和 token 用量在一个面板里看完：
 
