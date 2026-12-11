@@ -1,5 +1,5 @@
 ---
-title: eget 新用法：控制台、monorepo 和系统包管理器之外的工具
+title: eget 1.17 新用法：控制台、monorepo 和系统包管理器之外的工具
 date: 2026-12-10T21:00:00
 taxonomies:
   tags: [eget, cli, download, github, tools, web]

@@ -10,6 +10,8 @@ The pace of command-line tooling has changed. New tools show up on GitHub every 
 
 The slow part is often not the project itself. It is the central package index in the middle: a formula, bucket, manifest, or package definition that has not caught up yet. `eget` is for that gap. If the release asset already exists, or the download URL can be described by a simple rule, `eget` can fetch and install it directly.
 
+> Written in July 2026 for v1.8.x. For what came later, see [eget 1.17: a browser console, monorepo tags and manager-wide updates](/en/blog/2026/eget-1-17-new-usage/); `eget cache serve` has since moved into `eget web` as well.
+
 ![eget poster](/img/blog/eget-poster.png)
 
 <!-- more -->
