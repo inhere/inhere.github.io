@@ -73,3 +73,12 @@ type: note, tip, important, warning, or caution
 .markdown-alert-caution {
     border-color: #800080;
 }
+
+/* 顶部菜单图标：内联 SVG 跟随文字颜色与字号，替代原来的 emoji */
+.nav-links .nav-icon {
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: 0.35em;
+    vertical-align: -0.16em;
+    fill: currentColor;
+}
