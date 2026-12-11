@@ -29,6 +29,24 @@ gofer serve                    # console at http://<server>:8765/
 
 Adding a project, running your first job and joining a second machine as a worker are in [getting started](https://github.com/inhere/gofer/blob/main/docs/guide/en/getting-started.md).
 
+## Features
+
+- **Jobs**: run Claude Code, Codex, ACP agents or plain commands as tracked jobs, with logs, diff, commits, token usage, timeouts, retries and resume in the same agent session.
+- **Parallel worktrees**: each job can get its own git worktree and branch, then merge back with one command; a conflict aborts cleanly.
+- **Review**: jobs stop at "Needs review" with the report, commits, diff and verify output on one panel; accept to merge, or reject with a reason and the agent follows up.
+- **Approvals**: hold a job until a person approves it, and gate an ACP agent's edit and execute calls behind a human while read-only tools pass.
+- **Plans and workflows**: todos with dependencies dispatch themselves when the previous one finishes; one task can fan out to several agents so you pick the best result.
+- **Sessions and relay**: register your terminal Claude Code / Codex sessions, follow and answer them from the web workbench or a phone, and send messages into them.
+- **Mail**: sessions and jobs write to each other by address (`session:` / `topic:` / `job:`), with urgent letters, broadcasts and bounces.
+- **Guest chat**: invite an agent from another server into one of your sessions with a one-time link; it can only exchange messages and text attachments.
+- **Today and work items**: one queue for everything waiting on you, plus long-running work items that keep the goal, next step and blocker, with sessions reporting into them.
+- **Tracker and memory in the repository**: issues and agent memories live in `.gofer/tracker`, searchable across projects on the web and injected into sessions when relevant.
+- **Workers**: other machines and containers dial in as workers with no inbound port, and the whole fleet, any OS or architecture, upgrades from the console.
+- **Schedules**: cron or one-off jobs with parameters, and a run-now button on the web.
+- **Web console**: desktop and phone layouts, Chinese and English, light and dark themes, desktop and Web Push notifications, installable as a PWA.
+- **Access and security**: token-based callers with permission ceilings, per-project admission rules, and secrets masked in logs and config views.
+- **Entry points**: the CLI, HTTP API, MCP server, session hooks and web console all work on the same jobs.
+
 ## Every change waits for your review
 
 A job can run in its own git worktree and branch, and stops at "Needs review" with the agent's report, commits, diff, acceptance criteria and self-checks on one panel. Accept it and it merges back into the base branch; reject it with a reason and the agent picks up your notes and tries again.
