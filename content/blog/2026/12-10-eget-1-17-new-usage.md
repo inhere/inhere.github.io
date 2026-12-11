@@ -4,18 +4,20 @@ date: 2026-12-10T21:00:00
 taxonomies:
   tags: [eget, cli, download, github, tools, web]
 slug: eget-1-17-new-usage
+extra:
+  social_media_card: "img/blog/eget-1-17-poster.png"
 ---
 
-`eget` 是 release asset 的下载与安装器：**直接读取 GitHub、GitLab、Gitea/Forgejo、SourceForge、任意下载 URL 或本地文件里已经发布的二进制**，挑一个匹配当前系统和架构的资产，下载、校验、解压、装进目标目录，全程不经过中心仓库。
+`eget` 是 release asset 的下载与安装器：**直接读取 GitHub、GitLab、Gitea/Forgejo、SourceForge、任意下载 URL 或本地文件里已经发布的二进制和安装包**，挑一个匹配当前系统和架构的资产，下载、校验，再解压归档或运行安装器：命令行工具装进目标目录，Windows 安装器按需运行，macOS `.app` 放进应用目录，全程不经过中心仓库。
 
-半年里它长出了几件新的事，都围绕同一个问题：工具发布得越来越快，安装和更新这一步该怎么跟上。
+自 v1.8.x 起的半年里增强扩展了一些能力，都围绕同一个问题：工具发布得越来越快，安装和更新这一步该怎么跟上。
 
 - **Web 控制台**：`eget web` 起一个本地 HTTP 服务，在浏览器里看包、检查过期、安装、更新、卸载，管缓存和 SDK，同时对外提供缓存镜像协议。
 - **外部包管理器一起算**：npm、pnpm、uv、pipx、cargo、bun、scoop 装的包能参与 `list` 和 `update`，不用来回切工具。
 - **monorepo 标签规则**：`--tag "PRE:tool-v"` 按前缀、后缀或正则挑 release 标签，`tag_policy = "pattern"` 让 `update` 每次重新解析最新匹配。
 - **受限网络可用**：代理排除规则、回环与私网自动直连、复用本机 `gh`/`git` 登录或显式关掉、局域网镜像。
 
-![eget 工具下载器海报](/img/blog/eget-poster.png)
+![eget 1.17：控制台、外部包管理器与局域网镜像](/img/blog/eget-1-17-poster.png)
 
 <!-- more -->
 
