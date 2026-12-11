@@ -17,6 +17,7 @@ Things that might matter to this sub:
 - No cloud in between. Jobs, logs and the tracker live on your machines. Access is token based.
 - It is not a sandbox: a job runs with the permissions of the gofer process. Keep it on your LAN or a VPN.
 - One server, many workers, upgrades from the console (the server waits for running jobs before it restarts).
+- Plans, cron schedules and a tracker in the repo: todos with dependencies dispatch the next one, a scheduled job can be run on demand from the web, and issues plus agent notes stay in `.gofer/tracker` inside the repository.
 - The web console works on a phone, so I can answer an agent that stopped to ask something.
 
 It is 0.x and changes often. Most of the code was written by agents running on gofer itself, with me splitting the work, reviewing diffs and running the tests before each release.

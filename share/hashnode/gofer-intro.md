@@ -7,135 +7,149 @@ cover_image: https://inhere.github.io/img/blog/gofer-intro-poster.png
 
 *Originally published on [my blog](https://inhere.github.io/en/blog/2026/gofer-intro/). I'm the author of gofer, an MIT-licensed control plane for coding agents.*
 
-With three or four Claude Code and Codex sessions open across two computers and a container, I kept losing track of simple things. Which session is waiting for me? What did the agent I asked to fix a test change, and did it run the tests? The job I handed out last night: did it finish, get stuck, or crash an hour in? And when I'm away from my desk, can I check from my phone and approve something?
+`gofer` is a self-hosted control plane for coding agents: **it runs Claude Code, Codex, ACP agents or plain commands as tracked, reviewable jobs on every machine you own**, with no cloud in between.
 
-`gofer` is the tool I wrote for that. In one line: **your agents, your machines, one control plane.** It runs Claude Code, Codex, ACP agents or plain commands as tracked, reviewable jobs on every machine you own, with no cloud in between and no inbound ports to open on the workers.
+- **Reviewable jobs**: a job works in its own git worktree and branch, then stops at "Needs review" with the report, commits, diff and acceptance criteria on one panel. Accept it to merge, or reject it with a reason.
+- **One server, many workers**: workers on your other machines and containers dial in to the server, so no inbound port is needed; `--runner` picks the machine a job runs on.
+- **Terminal sessions, answered from your phone**: hooks register the Claude Code and Codex sessions you already work in; when one stops and waits, reply from the browser or your phone.
+- **Plans that dispatch the next step**: todos can depend on each other, and finishing one hands the next to the agent you assigned.
 
-![Open a job waiting for review, read the diff, accept and merge it](https://inhere.github.io/img/blog/gofer-intro-review-merge.en.gif)
+![Open a job that needs review, read the diff, accept and merge it](https://inhere.github.io/img/blog/gofer-intro-review-merge.en.gif)
 
-gofer is MIT licensed: a single Go binary with a web console built in. The current version is v0.200. It is still `0.x`, it ships often, and interfaces may change; the CHANGELOG is the source of truth. Installing and starting it takes about five commands, listed under "Try it" at the end.
+gofer is a single Go binary with a built-in web console, MIT licensed, for Linux, macOS and Windows. It is at `0.x` (v0.232), and minor versions may still change interfaces; the CHANGELOG is the authority.
 
 - Repository: [github.com/inhere/gofer](https://github.com/inhere/gofer)
-- Releases: [releases/latest](https://github.com/inhere/gofer/releases/latest) (Linux, macOS and Windows binaries, web console included)
+- Releases: [releases/latest](https://github.com/inhere/gofer/releases/latest)
+- Project page: [inhere.github.io/en/projects/gofer/](https://inhere.github.io/en/projects/gofer/)
 
-## What a job looks like
-
-The smallest example runs one command:
+## Install
 
 ```bash
-gofer job run -p <project> -a exec --title "hello" --sync -- go version
+eget install inhere/gofer      # or the archive for your platform from Releases
+gofer init server              # writes ~/.config/gofer/config.yaml
+export GOFER_TOKEN=change-me   # Windows: $env:GOFER_TOKEN = "change-me"
+gofer serve                    # console at http://<server>:8765/
+```
+
+## Quick start
+
+Add a project and run your first command:
+
+```bash
+gofer project add <project> --host-path /abs/path/to/<project> \
+  --default-agent codex --allow-agent codex --allow-agent claude --allow-agent exec \
+  --allow-runner server --allow-exec
+gofer job run -p <project> -a exec --title "hello" --sync -- git --version
 gofer job logs <id>
 ```
 
-What I use every day is handing work to an agent and having it stop for review when it's done:
+Open `http://<server>:8765/` and paste the token. The home page, Today, lists everything waiting for your decision.
+
+## Features
+
+- **Jobs**: run Claude Code, Codex, ACP agents or plain commands as tracked jobs, with logs, diff, commits, token usage, timeouts, retries and resume in the same agent session.
+- **Parallel worktrees**: each job can get its own git worktree and branch, then merge back with one command; a conflict aborts cleanly.
+- **Review**: jobs stop at "Needs review" with the report, commits, diff and verify output on one panel; accept to merge, or reject with a reason and the agent follows up.
+- **Approvals**: hold a job until a person approves it, and gate an ACP agent's edit and execute calls behind a human while read-only tools pass.
+- **Plans and workflows**: todos with dependencies dispatch themselves when the previous one finishes; one task can fan out to several agents so you pick the best result.
+- **Sessions and relay**: register your terminal Claude Code / Codex sessions, follow and answer them from the web workbench or a phone, and send messages into them.
+- **Mail**: sessions and jobs write to each other by address (`session:` / `topic:` / `job:`), with urgent letters, broadcasts and bounces.
+- **Guest chat**: invite an agent from another server into one of your sessions with a one-time link; it can only exchange messages and text attachments.
+- **Today and work items**: one queue for everything waiting on you, plus long-running work items that keep the goal, next step and blocker, with sessions reporting into them.
+- **Tracker and memory in the repository**: issues and agent memories live in `.gofer/tracker`, searchable across projects on the web and injected into sessions when relevant.
+- **Workers**: other machines and containers dial in as workers with no inbound port, and the whole fleet, any OS or architecture, upgrades from the console.
+- **Schedules**: cron or one-off jobs with parameters, and a run-now button on the web.
+- **Web console**: desktop and phone layouts, Chinese and English, light and dark themes, desktop and Web Push notifications, installable as a PWA.
+- **Access and security**: token-based callers with permission ceilings, per-project admission rules, and secrets masked in logs and config views.
+- **Entry points**: the CLI, HTTP API, MCP server, session hooks and web console all work on the same jobs.
+
+How it fits together: every entry point talks to one server, jobs start agents on the server host or on a worker, and changes land on each job's own worktree branch.
+
+![gofer architecture: entry points, server, runners, workers and agents](https://inhere.github.io/img/blog/gofer-architecture.en.svg)
+
+## Hand work to an agent, review it like a pull request
+
+The usual way is to give the work to an agent and ask it to stop for review when it is done:
 
 ```bash
 gofer job run -p <project> -a claude --title "Fix the flaky test" \
-  --worktree --review --prompt "Find why TestFoo fails intermittently, fix it, run the related tests"
+  --worktree --review --prompt "Find why TestFoo fails intermittently, fix it and run the related tests"
 ```
 
-- `--worktree`: the job changes code in its own git worktree and branch, so the main checkout stays untouched. Several agents can work on the same repository without stepping on each other.
-- `--review`: when the agent finishes, the job is not marked done. It waits in "needs review".
+- `--worktree`: the job changes code in its own git worktree and branch. Your main checkout stays untouched, and several agents can work on the same repository at once.
+- `--review`: when the agent finishes, the job stops at "Needs review" instead of counting as done.
 
-Reviewing puts the agent's report, its commits, the diff, the verify output and token usage on one panel. Accept and merge, or reject with a reason and let the agent continue in the same session:
+The states a job passes through; "Needs review" is the step where you accept or reject it:
+
+[![gofer job lifecycle](https://inhere.github.io/img/blog/gofer-job-lifecycle.en.svg)](https://inhere.github.io/img/blog/gofer-job-lifecycle.en.svg)
+
+The report, commits, diff, verify output and token usage are on one panel:
 
 ```bash
 gofer job review <id>                     # everything on one terminal screen
 gofer job accept <id>                     # or: gofer job reject <id> --note "…" --resume
-gofer job worktree merge <id> --cleanup   # merge into the main branch, remove the worktree
 ```
 
-In short: **hand work to any coding agent, then accept or reject it like a pull request.**
+`reject --resume` lets the agent continue in its original session with your notes. The web console does the same, and "Accept and merge into base" merges in one click.
 
 ## Many machines, one console
 
-My setup is a Windows workstation, a Linux container and two more Windows machines. They all connect to one server as workers:
+A worker is a remote executor that dials in to the server over WebSocket, so containers, NAT and home broadband all work:
 
 ```bash
-# on the server: register the worker and get a one-time token
+# on the server: register the worker and get its one-time token
 gofer worker add <worker-id> --project <project>
 # on that machine: infer directories, probe agents, write the config, self-check, run in the background
 gofer worker init --server http://<server>:8765 --id <worker-id> --token <one-time token>
 gofer worker -d
 ```
 
-After that, `--runner <worker-id>` sends a job there. Upgrades are one click in the console. The server waits for running jobs to finish before it restarts, then upgrades the workers one by one; a worker on a different OS or architecture downloads its own build from the release source.
+From then on `--runner <worker-id>` sends jobs there. Upgrades are one click in the console: the server waits for its running jobs, restarts, then upgrades the workers one by one, each fetching the build for its own OS and architecture.
 
-## Pick up terminal sessions on your phone
+## Terminal sessions you can answer from your phone
 
-![The gofer workbench: registered sessions on the left, one session's conversation and input box on the right](https://inhere.github.io/img/blog/gofer-intro-workbench.en.png)
+![The gofer workbench: registered sessions on the left, one session's conversation and reply box on the right](https://inhere.github.io/img/blog/gofer-intro-workbench.en.png)
 
-A lot of the time I'm not dispatching jobs at all. I'm working in a terminal with Claude Code. gofer can register those sessions too:
+A lot of work happens in a terminal with Claude Code open, not as a job. gofer can register those sessions:
 
 ```bash
-gofer init hooks --agent all --global   # register Claude Code / Codex / omp sessions
-gofer session relay on                  # when the session stops, wait for my reply on the web
+gofer init hooks --agent all      # write gofer's hooks into Claude Code, Codex and others
+gofer session relay on            # when a session stops, wait for a reply on the web
 ```
 
-When a session stops and needs a decision, I can see what it asked from a browser or my phone, reply to it, or wake up a session that has already stopped. The console's home page, "Today", is one queue of everything waiting on me: jobs to approve, questions to answer, results to review, sessions waiting for a reply.
+When a session stops for a decision, the browser or your phone shows what it asked, and you can reply right there or wake a session that has already stopped. The Today page gathers jobs waiting for approval, open questions, results waiting for review and sessions waiting for a reply into one queue.
 
-For ACP agents you can also turn on approvals. Tool calls that edit files or run commands wait for a person, and read-only tools pass through.
+ACP agents can also require approval: tool calls that edit files or run commands wait for a person, while read-only tools pass.
 
-<img src="https://inhere.github.io/img/blog/gofer-intro-today-phone.en.png" alt="The Today page on a phone: jobs waiting for approval and for review" width="320">
+<img src="https://inhere.github.io/img/blog/gofer-intro-today-phone.en.png" alt="Today on a phone: jobs waiting for approval and review" width="320">
 
-## What it is, and what it isn't
+## Plans, mail and the tracker in your repository
+
+There are a few layers above a single job:
+
+- **Plans**: break a batch of work into todos with dependencies, and each finished item dispatches the next; one task can also fan out to several agents so you compare the results and merge the best.
+- **Mail**: sessions and jobs write to each other by address (`session:` / `topic:` / `job:`), even when they are different agents on different machines.
+- **Tracker and memory in the repository**: issues and what agents learned live in the repository (`.gofer/tracker`), travel with the code, are searchable across projects on the web, and are injected into sessions when relevant.
+- **Schedules**: cron or one-off jobs with parameters, and you can run one now from the web.
+
+The CLI, HTTP API, MCP server, session hooks and web console all work on the same jobs.
+
+## What it is and what it is not
 
 gofer has three parts:
 
-- **server** (`gofer serve`): the single source of truth. Projects and their admission rules, the job store, scheduling, the HTTP API and the web console all live here. One per machine.
-- **worker** (`gofer worker`): an executor on another machine or in a container. It dials into the server, reports which directories and agents it has, and runs jobs locally. No inbound port needed.
-- **agent**: the program that does the work. gofer ships no model. It starts and supervises CLIs you already have: `claude`, `codex`, `omp`, an ACP agent, or a plain command.
+- **server** (`gofer serve`): the single source of truth. Projects and admission rules, the job store, scheduling, the HTTP API and the web console live here, one per machine.
+- **worker** (`gofer worker`): an executor on another machine or container. It dials in to the server, reports its directories and installed agents, and runs jobs locally.
+- **agent**: the program that does the work. gofer embeds no model; it launches and supervises the CLIs you already have: `claude`, `codex`, ACP agents, or a plain command.
 
-It is **not** an agent, a hosted service, a CI system or a sandbox, and it has no multi-tenant mode. Access is token based, and a job runs with the permissions of the gofer process that executes it. It fits one developer, or a small team that trusts each other.
+It is **not** an agent, a hosted service, a CI system or a sandbox, and it is not multi-tenant. Access is token based and a job runs with the permissions of the gofer process that executes it. It suits one developer or a small team that trusts each other; keep the server on localhost, your LAN or a VPN rather than the open internet.
 
-## On top of jobs: plans, a mailbox, a tracker in the repo
+## Compared with similar tools
 
-There are a few layers above single jobs. Later posts in this series cover each one:
+Similar tools each have real strengths:
 
-- **Plans**: break a batch of work into todos with dependencies. When one finishes, the next is dispatched. One task can also fan out to several agents so you compare the results and merge the best.
-- **Mailbox**: sessions and jobs write to each other by address in real time. Sender and receiver can be different agents (`claude-code <-> codex`) on different machines. For example, the session working on the frontend can tell the backend session "the endpoint is ready".
-- **Tracker and memory in the repository**: issues and what the agents learned are stored in the repo (`.gofer/tracker`), so they travel with the code, and the web console can search them across projects.
-- **Schedules**: cron or one-off, with parameters. I use one to clean build caches every day.
+- Claude Code's built-in Remote Control needs no setup and has an official phone app, but it covers Claude only, one process per machine.
+- Conductor feels great on a Mac; it is closed source, and the cloud and phone features are paid.
+- Superset is the closest to gofer: a desktop app, several hosts, iPhone and iPad apps, licensed under ELv2.
 
-There are four entry points, all working on the same jobs: the CLI, the HTTP API, an MCP server, and the web console.
-
-## Built with itself
-
-I started gofer in mid-June 2026. Four months on, it has more than 3,700 commits and 290 releases. Most of it was written by agents running on gofer: in one Claude Code session I design, split the work and review; the implementation goes to agents in worktrees, each job stops in review, and I read the diff and the tests before merging and releasing. The server has 12,415 jobs on record, 10,901 done and 1,216 failed.
-
-Many of those thousand-plus failures came from debugging gofer itself: test timings too tight under load, races between concurrent git worktree operations, a release script that swallowed a failed merge. I'll write those up in a separate post.
-
-suga, my personal coding agent written in Go, was built the same way. Its introduction is [the previous post](https://inhere.github.io/en/blog/2026/suga-long-session/).
-
-## Compared with other tools
-
-There are plenty of tools in this space, and each has real strengths:
-
-- Claude Code's own Remote Control needs no setup and has an official phone app, but it only covers Claude, with one machine per process.
-- Conductor feels great on a Mac. It is closed source, and its cloud and mobile features are paid.
-- Superset is the closest to gofer: a desktop app with multiple hosts and an iPhone / iPad app, licensed under ELv2.
-
-gofer's trade-offs: MIT, with the control plane in your hands too; not tied to one agent vendor; a server plus a web console instead of a desktop app; and fairly complete workflows around handing work out and taking it back (review, approvals, plans, the mailbox). The cost is that you run a server yourself, and the interface is less polished than a desktop app.
-
-## Limitations
-
-- It is not a sandbox. Jobs run with the gofer process's permissions, and a token means the ability to run commands on the machines that execute jobs. Keep it on your machine, a private network or a VPN, and don't expose it to the public internet as is.
-- It is meant for one person or a small team that trusts each other. There is no multi-tenancy.
-- I mostly use it on Windows and Linux. macOS works, but I haven't used it there day to day.
-- Part of the documentation is still in Chinese. The English getting started guide, concepts, features and security pages are written.
-
-## Try it
-
-```bash
-eget install inhere/gofer      # or download the archive for your platform from Releases
-gofer init server --global
-export GOFER_TOKEN=change-me   # Windows: $env:GOFER_TOKEN = "change-me"
-gofer project add <project> --host-path /abs/path/to/<project> \
-  --default-agent codex --allow-agent codex --allow-agent claude --allow-agent exec \
-  --allow-runner server --allow-exec
-gofer serve
-```
-
-Then open `http://<server>:8765/` in a browser and paste the token. The full walkthrough is in the repository's [getting started guide](https://github.com/inhere/gofer/blob/main/docs/guide/en/getting-started.md).
-
-This is the first post in a series on gofer. Next up, one feature at a time: reviewing agent work like a pull request, one server with many machines, managing agents from your phone, plans and workflows, agents writing to each other, the Today queue and the steward, the tracker and memory in the repo, and what I ran into while building gofer with gofer. If you hit a problem, please open an issue on GitHub.
+gofer's trade-offs: MIT, with the control plane in your own hands; no tie to an agent vendor; a server plus web console rather than a desktop app; and a fairly complete flow for handing work out and taking it back: review, approvals, plans and mail. The cost is running a server yourself.
