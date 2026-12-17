@@ -9,7 +9,7 @@ tags = ["golang", "ai-agent", "claude-code", "codex", "self-hosted"]
 [extra]
 +++
 
-**gofer** runs Claude Code, Codex, ACP agents or plain commands as tracked, reviewable jobs on every machine you own, with no cloud in between. One Go binary with a built-in web console, MIT licensed.
+**gofer** runs Claude Code, Codex, [Suga](https://github.com/inhere/suga), ACP agents or plain commands as tracked, reviewable jobs on every machine you own, with no cloud in between. One Go binary with a built-in web console, MIT licensed.
 
 > [!TIP]
 > - GitHub: [github.com/inhere/gofer](https://github.com/inhere/gofer)

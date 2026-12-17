@@ -8,7 +8,7 @@ extra:
   social_media_card: "img/blog/gofer-intro-poster.png"
 ---
 
-`gofer` is a self-hosted control plane for coding agents: **it runs Claude Code, Codex, ACP agents or plain commands as tracked, reviewable jobs on every machine you own**, with no cloud in between.
+`gofer` is a self-hosted control plane for coding agents: **it runs Claude Code, Codex, [Suga](https://github.com/inhere/suga), ACP agents or plain commands as tracked, reviewable jobs on every machine you own**, with no cloud in between.
 
 - **Reviewable jobs**: a job works in its own git worktree and branch, then stops at "Needs review" with the report, commits, diff and acceptance criteria on one panel. Accept it to merge, or reject it with a reason.
 - **One server, many workers**: workers on your other machines and containers dial in to the server, so no inbound port is needed; `--runner` picks the machine a job runs on.

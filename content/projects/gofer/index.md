@@ -9,7 +9,7 @@ tags = ["golang", "ai-agent", "claude-code", "codex", "self-hosted"]
 [extra]
 +++
 
-**gofer** 把 Claude Code、Codex、ACP agent 或普通命令变成可追踪、可验收的任务（job），跑在你自己的每一台机器上，中间不经过任何云服务。一个 Go 二进制，自带 Web 控制台，MIT 协议。
+**gofer** 把 Claude Code、Codex、[Suga](https://github.com/inhere/suga)、ACP agent 或普通命令变成可追踪、可验收的任务（job），跑在你自己的每一台机器上，中间不经过任何云服务。一个 Go 二进制，自带 Web 控制台，MIT 协议。
 
 > [!TIP]
 > - GitHub 仓库：[github.com/inhere/gofer](https://github.com/inhere/gofer)

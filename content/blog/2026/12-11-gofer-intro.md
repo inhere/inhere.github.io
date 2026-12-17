@@ -8,7 +8,7 @@ extra:
   social_media_card: "img/blog/gofer-intro-poster.png"
 ---
 
-`gofer` 是一个自托管的 agent 控制面：**把 Claude Code、Codex、ACP agent 或普通命令，作为可追踪、可验收的任务，跑在你自己的每一台机器上**，中间不经过任何云服务。
+`gofer` 是一个自托管的 agent 控制面：**把 Claude Code、Codex、[Suga](https://github.com/inhere/suga)、ACP agent 或普通命令，作为可追踪、可验收的任务，跑在你自己的每一台机器上**，中间不经过任何云服务。
 
 - **任务可验收**：任务跑在独立的 git worktree 和分支里，结束后停在「待验收」，汇报、提交、diff、验收标准在一个面板里看完，通过就合并，不行就写明原因打回。
 - **一台 server，多台 worker**：其他机器和容器上的 worker 主动连到 server，不用开入站端口；任务用 `--runner` 指定在哪台机器上跑。
