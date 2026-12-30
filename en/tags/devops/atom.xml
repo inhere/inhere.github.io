@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="https://inhere.github.io/feed_style.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <tabi:metadata xmlns:tabi="https://github.com/welpo/tabi">
+        <tabi:base_url>https://inhere.github.io</tabi:base_url>
+        <tabi:separator>
+            •
+        </tabi:separator>
+        <tabi:about_feeds>
+            This is a web feed, also known as an Atom feed. Subscribe by copying the URL from the address bar into your newsreader. Visit About Feeds to learn more and get started. It's free.
+        </tabi:about_feeds>
+        <tabi:visit_the_site>
+            Visit website
+        </tabi:visit_the_site>
+        <tabi:recent_posts>
+            Recent posts
+        </tabi:recent_posts>
+        <tabi:last_updated_on>
+            Updated on $DATE
+        </tabi:last_updated_on>
+        <tabi:default_theme></tabi:default_theme>
+        <tabi:post_listing_date>date</tabi:post_listing_date>
+        <tabi:current_section>devops</tabi:current_section>
+    </tabi:metadata><link rel="extra-stylesheet" href="https://inhere.github.io/skins/blue.css?h=a4dc1e94d3f5759784d2" /><title>Inhere&apos;s Site - devops</title>
+        <subtitle>Inhere&#39;s site, blogs and project docs</subtitle>
+    <link href="https://inhere.github.io/en/tags/devops/atom.xml" rel="self" type="application/atom+xml"/>
+    <link href="https://inhere.github.io/en/tags/devops/" rel="alternate" type="text/html"/>
+    <generator uri="https://www.getzola.org/">Zola</generator><updated>2026-12-03T22:40:00+00:00</updated><id>https://inhere.github.io/en/tags/devops/atom.xml</id><entry xml:lang="en">
+        <title>sshc 0.12-0.16: port forwarding, SSH discovery and secret sources</title>
+        <published>2026-12-03T22:40:00+00:00</published>
+        <updated>2026-12-03T22:40:00+00:00</updated>
+        <author>
+            <name>Inhere</name>
+        </author>
+        <link rel="alternate" href="https://inhere.github.io/en/blog/2026/sshc-v0-16/" type="text/html"/>
+        <id>https://inhere.github.io/en/blog/2026/sshc-v0-16/</id>
+        <summary type="html">sshc keeps day-to-day SSH work in one local config: hosts and credentials in one place, every remote command on record, batch runs that can retry only what failed. It is built for CLI and agent workflows. Releases 0.12 through 0.16 folded in three jobs that used to need a second tool: forwarding a remote service port to the local machine, finding SSH servers on attached networks, and pulling passwords from an external secret manager.
+
+Port forwarding: tunnel maps a remote database or cache port onto local loopback over one SSH session, and the rules can be saved as a named profile.
+Service discovery: scan walks the IPv4 networks attached to this machine plus the IPv6 neighbour cache, counts a host only when it answers with an SSH- banner, and --save writes the results into the host config.
+Secrets from commands: password_cmd and key_passphrase_cmd let gopass, sops and similar tools supply the password at connect time, so it never lands in the sshc config.
+Scripts with arguments: run --script accepts a command as well, and {script} inside it becomes the remote script path, so there is no separate scp step.
+
+…</summary>
+        </entry>
+</feed>

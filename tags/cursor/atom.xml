@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="https://inhere.github.io/feed_style.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
+    <tabi:metadata xmlns:tabi="https://github.com/welpo/tabi">
+        <tabi:base_url>https://inhere.github.io</tabi:base_url>
+        <tabi:separator>
+            •
+        </tabi:separator>
+        <tabi:about_feeds>
+            这是 Web Feed，也叫 Atom Feed。把地址栏中的网址复制到 RSS 阅读器中订阅。访问 About Feeds 了解更多。
+        </tabi:about_feeds>
+        <tabi:visit_the_site>
+            访问网站
+        </tabi:visit_the_site>
+        <tabi:recent_posts>
+            近期文章
+        </tabi:recent_posts>
+        <tabi:last_updated_on>
+            更新于 $DATE
+        </tabi:last_updated_on>
+        <tabi:default_theme></tabi:default_theme>
+        <tabi:post_listing_date>date</tabi:post_listing_date>
+        <tabi:current_section>cursor</tabi:current_section>
+    </tabi:metadata><link rel="extra-stylesheet" href="https://inhere.github.io/skins/blue.css?h=a4dc1e94d3f5759784d2" /><title>Inhere&apos;s Site - cursor</title>
+        <subtitle>Inhere&#39;s site, blogs and project docs</subtitle>
+    <link href="https://inhere.github.io/tags/cursor/atom.xml" rel="self" type="application/atom+xml"/>
+    <link href="https://inhere.github.io/tags/cursor/" rel="alternate" type="text/html"/>
+    <generator uri="https://www.getzola.org/">Zola</generator><updated>2026-12-22T16:20:00+00:00</updated><id>https://inhere.github.io/tags/cursor/atom.xml</id><entry xml:lang="zh-Hans">
+        <title>不必手敲一堆 / 命令：idevstd，一套自动路由、自带 Lint 的 AI 编程规范基础设施</title>
+        <published>2026-12-22T16:20:00+00:00</published>
+        <updated>2026-12-22T16:20:00+00:00</updated>
+        <author>
+            <name>Inhere</name>
+        </author>
+        <link rel="alternate" href="https://inhere.github.io/blog/2026/idevstd-intro/" type="text/html"/>
+        <id>https://inhere.github.io/blog/2026/idevstd-intro/</id>
+        <summary type="html">idevstd（inhere-dev-standards）是一套面向 AI 编码 Agent 的中央开发规范基础设施：用单一真源维护规则与场景工作流，按任务语义增量加载上下文，将规则直接变成可执行的 Lint 与 Git 门禁，并通过单个 Go 二进制同步到 8 大主流 Agent 目录。
+
+无需手动 /命令，按场景自动路由：工作区绑定后，Agent 按任务类型和改动规模自动加载规则并路由对应的场景 Skill。小改动直接修完验证，复杂需求自动进入前置澄清、设计、计划与人工 Gate，不必记一堆斜杠命令。
+语义 FULL | REUSED | DELTA 加载：规则正文只存在中央 runtime 里，会话首次加载后通过 payload_sha256 与 session_fingerprint 复用或按差集补读，不再每轮对话重灌全文。
+规则即 Lint 与 Git 自动门禁：Markdown 规则下方直接写声明式 idevstd-check JSON 块，覆盖 Go 文件规模、入口薄、写入错误处理、Commit 风格、文档结构与高置信私钥/密钥扫描，经 idevstd hooks install --git 接到提交前检查。
+单版本直装 8 大 Agent 与外部规则包：本机只留一份 ~/.idevstd/runtime/，Go 原生把 4 个自包含 Skill 同步到 .agents、.claude、.codex、.cursor、.kimi-code、.suga、.pi、.gemini；领域与团队规范放独立规则包，按 &lt;pack&gt;:&lt;profile&gt; 组合。
+
+…</summary>
+        </entry>
+</feed>

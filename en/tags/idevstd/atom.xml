@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="https://inhere.github.io/feed_style.xsl" type="text/xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <tabi:metadata xmlns:tabi="https://github.com/welpo/tabi">
+        <tabi:base_url>https://inhere.github.io</tabi:base_url>
+        <tabi:separator>
+            •
+        </tabi:separator>
+        <tabi:about_feeds>
+            This is a web feed, also known as an Atom feed. Subscribe by copying the URL from the address bar into your newsreader. Visit About Feeds to learn more and get started. It's free.
+        </tabi:about_feeds>
+        <tabi:visit_the_site>
+            Visit website
+        </tabi:visit_the_site>
+        <tabi:recent_posts>
+            Recent posts
+        </tabi:recent_posts>
+        <tabi:last_updated_on>
+            Updated on $DATE
+        </tabi:last_updated_on>
+        <tabi:default_theme></tabi:default_theme>
+        <tabi:post_listing_date>date</tabi:post_listing_date>
+        <tabi:current_section>idevstd</tabi:current_section>
+    </tabi:metadata><link rel="extra-stylesheet" href="https://inhere.github.io/skins/blue.css?h=a4dc1e94d3f5759784d2" /><title>Inhere&apos;s Site - idevstd</title>
+        <subtitle>Inhere&#39;s site, blogs and project docs</subtitle>
+    <link href="https://inhere.github.io/en/tags/idevstd/atom.xml" rel="self" type="application/atom+xml"/>
+    <link href="https://inhere.github.io/en/tags/idevstd/" rel="alternate" type="text/html"/>
+    <generator uri="https://www.getzola.org/">Zola</generator><updated>2026-12-22T16:20:00+00:00</updated><id>https://inhere.github.io/en/tags/idevstd/atom.xml</id><entry xml:lang="en">
+        <title>Stop memorizing slash commands: idevstd, auto-routed standards and lint for AI coding agents</title>
+        <published>2026-12-22T16:20:00+00:00</published>
+        <updated>2026-12-22T16:20:00+00:00</updated>
+        <author>
+            <name>Inhere</name>
+        </author>
+        <link rel="alternate" href="https://inhere.github.io/en/blog/2026/idevstd-intro/" type="text/html"/>
+        <id>https://inhere.github.io/en/blog/2026/idevstd-intro/</id>
+        <summary type="html">idevstd (inhere-dev-standards) is central development-standards infrastructure for AI coding agents: it keeps rules and workflow skills in one source of truth, loads only the delta needed for each task, turns rules into executable lint and Git gates, and syncs across 8 major agent directories from a single Go binary.
+
+Auto-routed workflows with no manual /commands: once a workspace is bound, the agent loads the matching rules and triggers the right skill based on task type and scope. Small fixes go straight to code and tests, while larger changes enter pre-design grilling, design, planning and human gates without asking you to memorize slash commands.
+Semantic FULL | REUSED | DELTA loading: rule bodies stay in the central runtime. Follow-up calls in the same session reuse the loaded snapshot (REUSED, 0 bytes re-read) or read only the changed sections (DELTA), verified by payload_sha256 and session_fingerprint.
+Rules as lint and Git hooks: declarative idevstd-check JSON blocks sit directly under Markdown rules, covering Go file limits, thin entrypoints, dropped write errors, commit style, document structure and high-confidence private-key or secret prefixes, wired into pre-commit and commit-msg via idevstd hooks install --git.
+Single-version sync across 8 agents and external rule packs: one ~/.idevstd/runtime/ lives on disk while the Go installer syncs 4 self-contained skills to .agents, .claude, .codex, .cursor, .kimi-code, .suga, .pi and .gemini. Domain and team rules stay in separate rule-pack repositories composed as &lt;pack&gt;:&lt;profile&gt;.
+
+…</summary>
+        </entry>
+</feed>
